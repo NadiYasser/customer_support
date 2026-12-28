@@ -112,5 +112,5 @@ memory is built *before* HITL in the roadmap. See [05](05-human-in-the-loop.md).
 
 ## Related
 
-- [02 — Orchestration](02-multi-agent-orchestration.md) (`route` is the other state field)
+- [02 — Supervisor](02-supervisor.md) (`route` is the other state field)
 - [05 — Human-in-the-loop](05-human-in-the-loop.md) (built on this same checkpointer)

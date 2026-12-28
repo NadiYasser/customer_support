@@ -167,4 +167,4 @@ endpoint as yours.
 
 - [05 — Human-in-the-loop](05-human-in-the-loop.md) (the gate this makes asynchronous)
 - [04 — State & memory](04-state-and-memory.md) (thread_id → checkpoint; phone maps onto it)
-- [02 — Multi-agent orchestration](02-multi-agent-orchestration.md) (the channel-agnostic graph behind the adapter)
+- [02 — Supervisor](02-supervisor.md) (the channel-agnostic graph behind the adapter)

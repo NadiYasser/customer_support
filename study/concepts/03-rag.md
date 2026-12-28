@@ -118,5 +118,5 @@ chunking, query rewriting/expansion, metadata filtering.
 
 ## Related
 
-- [01 — Agent loop](01-agent-loop-and-tool-calling.md) (`search_kb` is just a tool)
+- [01 — ReAct & Tool Use](01-react-and-tool-use.md) (`search_kb` is just a tool)
 - [07 — Evaluation](07-evaluation.md) (retrieval hit-rate + faithfulness judge)

@@ -154,7 +154,7 @@ model (Presidio/spaCy). Regex is the right tool only for *structured* PII (email
 
 ## Related
 
-- [02 — Orchestration](02-multi-agent-orchestration.md) (the guard sits in front of the supervisor)
+- [02 — Supervisor](02-supervisor.md) (the guard sits in front of the supervisor)
 - [05 — Human-in-the-loop](05-human-in-the-loop.md) (defense-in-depth: HITL is the second net under a missed injection)
 - [07 — Evaluation](07-evaluation.md) (the deterministic eval pattern, here with exact assertions)
 - [09 — Streaming](09-streaming.md) (why the bypass path must re-apply the guard, like memory)

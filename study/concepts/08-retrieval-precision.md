@@ -136,4 +136,4 @@ back actually relevant, including correctly returning *nothing* for out-of-scope
 
 - [03 — RAG](03-rag.md) (the base retrieve-and-ground pipeline this hardens)
 - [07 — Evaluation](07-evaluation.md) (recall hit-rate; this adds the precision dimension)
-- [01 — Agent loop](01-agent-loop-and-tool-calling.md) (`search_kb` is the tool being gated)
+- [01 — ReAct & Tool Use](01-react-and-tool-use.md) (`search_kb` is the tool being gated)

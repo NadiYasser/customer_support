@@ -5,7 +5,7 @@ Cover the answer, say yours out loud, reveal. One-liners; deep dives live in
 
 ---
 
-## Agent loop & tool calling → [01](concepts/01-agent-loop-and-tool-calling.md)
+## ReAct & Tool Use → [01](concepts/01-react-and-tool-use.md)
 
 **Q: What is an agent vs a plain LLM call?**
 > An LLM in a loop with tools: it decides to call a tool, you run it, feed the result back,
@@ -15,12 +15,16 @@ Cover the answer, say yours out loud, reveal. One-liners; deep dives live in
 > Reason + Act: the model alternates reasoning and tool-calling, using each observation to
 > decide the next step.
 
+**Q: Does every instance of Tool Use require ReAct?**
+> No. A model can request one lookup and the UI can display the result directly.
+> ReAct lets the agent use that result to choose what to do next.
+
 **Q: How does an LLM "call" a function it can't run?**
 > It emits a structured tool call (name + JSON args). The runtime matches the name, executes
 > the function, appends the result. The model only requests; the harness executes.
 
 **Q: Why does the tool docstring matter?**
-> It's the only thing the model sees about the tool — it's prompt engineering. Vague docstring
+> It tells the model when to use the tool alongside its name and argument schema. Vague docstring
 > → wrong tool or bad args.
 
 **Q: When does the loop stop?**
@@ -40,7 +44,7 @@ Cover the answer, say yours out loud, reveal. One-liners; deep dives live in
 
 ---
 
-## Multi-agent orchestration → [02](concepts/02-multi-agent-orchestration.md)
+## Supervisor → [02](concepts/02-supervisor.md)
 
 **Q: What's the supervisor pattern?**
 > A router node classifies each message and delegates to one specialized sub-agent. Supervisor
@@ -57,9 +61,8 @@ Cover the answer, say yours out loud, reveal. One-liners; deep dives live in
 **Q: How do agents share history without clobbering it?**
 > One shared state object whose `messages` field uses an append reducer (`add_messages`).
 
-**Q: Alternatives to supervisor?**
-> Swarm/network (direct hand-offs), hierarchical (supervisors of supervisors), single ReAct
-> agent.
+**Q: Can a Supervisor delegate more than once?**
+> Yes, if specialists return control to it. Here each turn ends after one destination.
 
 **Q: How do you stop the bot answering off-topic questions?**
 > Add an `out_of_scope` label to the router's `Literal` so "none fit" is a real choice, and
@@ -395,6 +398,83 @@ Cover the answer, say yours out loud, reveal. One-liners; deep dives live in
 **Q: How does the console stay live without clicking?**
 > @st.fragment(run_every=4) re-runs just that region every 4s, re-polling threads/detail/pending.
 > Button clicks use st.rerun(scope="fragment") to repaint without a full-page reload.
+
+---
+
+## Plan-and-Execute → [15](concepts/15-plan-and-execute.md)
+
+**Q: What do you save after a step succeeds?**
+> Record its outcome and completed status so a revised plan can reuse the result.
+
+---
+
+## Reflection → [16](concepts/16-reflection.md)
+
+**Q: What makes a self-review useful?**
+> Identify the mistake, cite the evidence and give a correction the next attempt can apply.
+
+---
+
+## Orchestrator-Subagent → [17](concepts/17-orchestrator-subagent.md)
+
+**Q: Who owns a question with several parts?**
+> The orchestrator assigns subtasks, checks for missing answers and combines the findings.
+
+---
+
+## Parallel Fan-Out / Fan-In → [18](concepts/18-parallel-fan-out-fan-in.md)
+
+**Q: Two independent calls take 800 ms and 500 ms. When can you join both?**
+> After about 800 ms plus overhead. The slower branch sets the wait time.
+
+---
+
+## MapReduce → [19](concepts/19-mapreduce.md)
+
+**Q: How do you combine average response times from unequal batches?**
+> Sum the total minutes and counts separately, then divide once.
+
+---
+
+## Debate → [20](concepts/20-debate.md)
+
+**Q: When should the judge ask for clarification?**
+> When the dispute depends on a missing fact, such as whether damage occurred in transit.
+
+---
+
+## Hierarchical Agents → [21](concepts/21-hierarchical-agents.md)
+
+**Q: What adds depth to an agent hierarchy?**
+> An intermediate lead can delegate work to its own specialists.
+
+---
+
+## Sequential Pipeline → [22](concepts/22-sequential-pipeline.md)
+
+**Q: Who determines which stage comes next?**
+> The developer defines the stage order and the output each stage must supply.
+
+---
+
+## Evaluator-Optimizer → [23](concepts/23-evaluator-optimizer.md)
+
+**Q: When does revision stop?**
+> Stop on a passing verdict or the revision limit. Escalate unresolved required failures.
+
+---
+
+## Critic-Actor → [24](concepts/24-critic-actor.md)
+
+**Q: Why review a proposed refund before calling the tool?**
+> The critic can catch a scope error before money moves. The tool still enforces authorization.
+
+---
+
+## Self-Healing → [25](concepts/25-self-healing.md)
+
+**Q: A refund request times out. What do you check first?**
+> Look up the original operation to determine whether the refund already succeeded.
 
 ---
 

@@ -1,4 +1,4 @@
-# 02 — Multi-Agent Orchestration (Supervisor pattern)
+# 02 — Supervisor
 
 > Roadmap: **M3** · Code: [app/supervisor.py](../../app/supervisor.py), [app/graph.py](../../app/graph.py), [app/state.py](../../app/state.py)
 
@@ -20,7 +20,7 @@ focused, and easy to reason about; adding a capability is a localized change.
    conditional edge reads state["route"]
         ┌────┬──┴──┬────┬────────┬───────────┐
         ▼    ▼     ▼    ▼        ▼           ▼
-     faq_rag track refund modify it_support out_of_scope
+     faq_rag tracking refund modify it_support out_of_scope
         └────┴──┬──┴────┴────────┴───────────┘
                 ▼
                END
@@ -45,17 +45,18 @@ Every turn: **classify first (supervisor), then act (one agent), then END.**
 The trick is that a **decision** (which agent?) is turned into actual **graph control flow**:
 
 1. The supervisor is a node: `state -> {"route": "refund"}`. It uses **structured output**
-   (see [06](06-structured-output.md)) so the model is forced to return one of five exact
+   (see [06](06-structured-output.md)) so the model is forced to return one of six exact
    labels — never free-form text to parse.
 2. The route name is written into shared **state** ([state.py](../../app/state.py)).
 3. A **conditional edge** in the graph reads `state["route"]` and dispatches to the matching
    agent node:
 
 ```python
+_route_targets = list(_AGENT_NODES) + ["out_of_scope"]
 graph.add_conditional_edges(
     "supervisor",
     _pick_route,                       # returns state["route"]
-    {name: name for name in _AGENT_NODES},
+    {name: name for name in _route_targets},
 )
 ```
 
@@ -94,7 +95,7 @@ into shared state — no agent clobbers another's history.
 
 ## Interview Q&A
 
-**Q: What is the supervisor / orchestrator pattern?**
+**Q: What is the Supervisor pattern?**
 A router node classifies the incoming request and delegates to one of several specialized
 sub-agents, each with its own tools and prompt. The supervisor owns *routing*; the agents own
 *doing*.
@@ -115,10 +116,9 @@ to the matching node. Decision → state field → edge → node.
 They share one state object whose `messages` field uses an append reducer (`add_messages`),
 so each agent's output is merged in, not substituted.
 
-**Q: What are alternatives to a supervisor?**
-Network/swarm (agents hand off to each other directly), hierarchical (supervisors of
-supervisors), or a single ReAct agent. Supervisor is the simplest that still scales by
-adding leaves.
+**Q: Can a Supervisor delegate more than once?**
+Yes. A specialist can return its result to the Supervisor, which can choose another
+specialist or finish. This project ends the turn after one destination.
 
 **Q: How do you stop the bot from answering off-topic questions?**
 Give the router a dedicated `out_of_scope` label so "none of these fit" is a real choice, and
@@ -140,6 +140,8 @@ refusal on any path that bypasses the graph (e.g. streaming).
 
 ## Related
 
-- [01 — Agent loop](01-agent-loop-and-tool-calling.md) (what each leaf node is)
+- [17 — Orchestrator-Subagent](17-orchestrator-subagent.md) (combine several specialists' findings)
+- [21 — Hierarchical Agents](21-hierarchical-agents.md) (delegate through team leads)
+- [01 — ReAct & Tool Use](01-react-and-tool-use.md) (what each leaf node is)
 - [06 — Structured output](06-structured-output.md) (how the route is constrained)
 - [04 — State & memory](04-state-and-memory.md) (the state the route lives in)

@@ -101,4 +101,4 @@ every commit.
 
 - [06 — Structured output](06-structured-output.md) (the judge's verdict schema)
 - [03 — RAG](03-rag.md) (retrieval vs generation, the two halves measured here)
-- [02 — Orchestration](02-multi-agent-orchestration.md) (routing = the classifier evaluated in 6a)
+- [02 — Supervisor](02-supervisor.md) (routing = the classifier evaluated in 6a)

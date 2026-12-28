@@ -1,4 +1,4 @@
-# 01 — Agent Loop & Tool Calling
+# 01 — ReAct & Tool Use
 
 > Roadmap: **M1** · Code: [app/agents/tracking.py](../../app/agents/tracking.py), [app/tools/orders.py](../../app/tools/orders.py)
 
@@ -8,7 +8,17 @@ An **agent** is an LLM in a loop with tools. The model doesn't just answer — i
 whether to call a tool, you execute that tool, feed the result back, and the model loops
 until it has enough to write a final answer.
 
-## Mental model
+## ReAct
+
+**ReAct** means **Reason + Act**. The agent chooses its next action based on what it
+has observed so far. Follow the same question through two possible outcomes.
+
+| Customer asks “Where's order 1001?” | Next decision |
+|---|---|
+| `get_order_status("1001")` returns “shipped, ETA Friday” | Tell the customer the expected delivery day. |
+| The same lookup returns “No order found” | Ask the customer to check the ID. |
+
+Both runs use the same tool. The observation changes what the agent does next.
 
 ```
             ┌─────────────────────────────────────────┐
@@ -24,7 +34,12 @@ until it has enough to write a final answer.
 The loop is just: **call model → if it requested a tool, run it and append the output →
 call model again → ... → stop when the model returns plain text instead of a tool call.**
 
-## How tool calling actually works
+## Tool Use
+
+**Tool Use** gives a model access to a capability through a defined interface.
+You can use it once in a fixed workflow, too. For example, a model requests an order
+lookup and your UI displays the returned status directly. ReAct adds a decision after
+the lookup, so the agent can choose another action based on the result.
 
 1. You describe each tool to the model (name, description, parameter schema). In LangChain
    the `@tool` decorator turns a Python function into that schema — **the docstring is what
@@ -51,7 +66,7 @@ tracking_agent = create_agent(
 )
 ```
 
-`create_agent` (LangGraph's prebuilt ReAct agent) **builds the loop for you** — model +
+`create_agent` from LangChain **builds the ReAct loop for you** — model +
 tools + prompt becomes a runnable graph that loops call→tool→call until done. The tool
 itself ([tools/orders.py](../../app/tools/orders.py)) is a thin `@tool` wrapper over the
 repository; its docstring tells the model when to use it.
@@ -82,7 +97,7 @@ the name to a registered function, runs it, and feeds the result back. The model
 *requests*; the runtime *executes*.
 
 **Q: Why does the tool docstring matter so much?**
-It's the only thing the model sees about the tool. A vague docstring → the model calls the
+It describes when to use the tool alongside its name and argument schema. A vague docstring → the model calls the
 wrong tool or with bad args. Treat docstrings as prompt engineering.
 
 **Q: How does the loop know when to stop?**
@@ -103,5 +118,6 @@ message is the answer.
 
 ## Related
 
-- [02 — Multi-agent orchestration](02-multi-agent-orchestration.md) (many of these loops behind a router)
+- [15 — Plan-and-Execute](15-plan-and-execute.md) (decide several steps up front)
+- [02 — Supervisor](02-supervisor.md) (many of these loops behind a router)
 - [06 — Structured output](06-structured-output.md) (same tool/JSON mechanism, pointed at classification)

@@ -42,14 +42,14 @@ serialization entirely and constrains the response directly, so routing is relia
 **1. Routing** — constrain to a fixed label set so control flow is safe:
 
 ```python
-Route = Literal["faq_rag", "tracking", "refund", "modify", "it_support"]
+Route = Literal["faq_rag", "tracking", "refund", "modify", "it_support", "out_of_scope"]
 
 class RoutingDecision(BaseModel):
     route: Route = Field(description="Which specialized agent should handle this message: ...")
 ```
 
-The `Literal` guarantees the supervisor returns one of exactly five values — always something
-the conditional edge knows how to dispatch (see [02](02-multi-agent-orchestration.md)).
+The `Literal` constrains a validated decision to one of six values — always something
+the conditional edge knows how to dispatch (see [02](02-supervisor.md)).
 
 **2. LLM-as-judge verdict** — make an evaluation inspectable, not a vibe
 ([test_faithfulness.py](../../app/eval/test_faithfulness.py)):
@@ -67,7 +67,7 @@ The judge must return a boolean + 1–5 score + reasoning → you can assert on 
 
 The field descriptions are **part of the prompt** — the model reads them to decide what to put
 in each field. A vague description gives sloppy structured output. Treat schema docs as prompt
-engineering, same as tool docstrings ([01](01-agent-loop-and-tool-calling.md)).
+engineering, same as tool docstrings ([01](01-react-and-tool-use.md)).
 
 ## Interview Q&A
 
@@ -106,6 +106,6 @@ Same underlying mechanism — a schema the model fills with JSON. Tool calling p
 
 ## Related
 
-- [02 — Orchestration](02-multi-agent-orchestration.md) (routing uses this)
+- [02 — Supervisor](02-supervisor.md) (routing uses this)
 - [07 — Evaluation](07-evaluation.md) (LLM-judge verdict uses this)
-- [01 — Agent loop](01-agent-loop-and-tool-calling.md) (tool calling = same mechanism)
+- [01 — ReAct & Tool Use](01-react-and-tool-use.md) (tool calling = same mechanism)

@@ -109,4 +109,4 @@ saved state and resume" — no new infrastructure.
 ## Related
 
 - [04 — State & memory](04-state-and-memory.md) (the checkpointer this is built on)
-- [01 — Agent loop](01-agent-loop-and-tool-calling.md) (the gate lives inside a tool)
+- [01 — ReAct & Tool Use](01-react-and-tool-use.md) (the gate lives inside a tool)

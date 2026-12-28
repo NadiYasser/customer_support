@@ -127,7 +127,7 @@ re-enter the graph. Don't silently drop the turn, or the next message loses cont
 
 ## Related
 
-- [01 — Agent loop](01-agent-loop-and-tool-calling.md) (the tool-call chunks we filter out)
-- [02 — Orchestration](02-multi-agent-orchestration.md) (why the supervisor route is fetched before streaming)
+- [01 — ReAct & Tool Use](01-react-and-tool-use.md) (the tool-call chunks we filter out)
+- [02 — Supervisor](02-supervisor.md) (why the supervisor route is fetched before streaming)
 - [04 — State & memory](04-state-and-memory.md) (get_state/update_state to keep memory off-graph)
 - [05 — Human-in-the-loop](05-human-in-the-loop.md) (why HITL stays on the blocking path)
